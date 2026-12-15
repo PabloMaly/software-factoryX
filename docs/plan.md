@@ -8,7 +8,7 @@ Dates below use 2026-12-14, the day these decisions were written.
 
 ### F0 — Foundation
 
-Docs and templates only: what the factory is, the ticket template, the shared agent prompt, the guide for connecting a project, one public project example, one generic example ticket, this plan, and decision records.
+Docs and templates only: what the factory is, the ticket template, the shared agent prompt, the guide for connecting a project, one public project example, one generic example ticket, this plan, decision records, and the MIT license.
 
 No orchestrator. No dashboard. No application code. No CI required to read the docs.
 
@@ -32,15 +32,14 @@ F0 does not build F2 or F3.
 - 2026-12-14 — Approve, merge, and deploy are always human actions.
 - 2026-12-14 — One ticket per Markdown file. Status changes through pull requests.
 - 2026-12-14 — The workflow is rewritten here. Files from the GPLv3 reference project are not copied.
-- 2026-12-14 — License is not chosen yet. See Open questions.
+- 2026-12-14 — MIT license. Copyright line: Pablo Malynovytch. See ADR 0002.
 
 ## Status
 
-- 2026-12-14 — F0 opened as a docs-only pull request. Not merged.
+- 2026-12-14 — F0 foundation written as docs and templates. Owner chose the MIT license (ADR 0002). `LICENSE` added.
 
 ## Open questions
 
-1. **License.** MIT, Apache-2.0, or proprietary / all-rights-reserved? There is no `LICENSE` file. The repo is public, so with no license the default is all rights reserved: people can view the files and have no grant to reuse them. Trade-offs are written on the F0 pull request. Do not add a license file until the owner picks one.
-2. Are ticket files enough, or should a later phase mirror them to GitHub Issues for notification?
-3. After two or three real tickets, is F3 worth building, or is `AGENT.md` plus a human picking the ticket enough?
-4. Should the F2 checker live in this repo, or be copied into each project that wants it?
+1. Are ticket files enough, or should a later phase mirror them to GitHub Issues for notification?
+2. After two or three real tickets, is F3 worth building, or is `AGENT.md` plus a human picking the ticket enough?
+3. Should the F2 checker live in this repo, or be copied into each project that wants it?

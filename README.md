@@ -26,11 +26,16 @@ software-factoryX is not tied to one product or one vendor's agent. Claude Code,
 | `projects/integramate.example.yml` | One real project's rules, with nothing secret |
 | `docs/plan.md` | Phases, decisions, and open questions |
 | `docs/decisions/` | Decision records |
+| `LICENSE` | MIT license |
 
 Every pull request updates `docs/plan.md`.
 
+## License
+
+MIT. See [LICENSE](LICENSE) and [ADR 0002](docs/decisions/0002-license-mit.md).
+
 ## What is intentionally missing
 
-There is no orchestrator, no dashboard, no bot, and no license file yet. Later phases are sketched in `docs/plan.md`. The license is an open decision.
+There is no orchestrator, no dashboard, and no bot. Later phases are sketched in `docs/plan.md`.
 
 The stage names are a common way to split agent work. This repo is a fresh description of that idea for any project. It does not contain files from the GPLv3 project `zazencodes/software-factory-claude-code-v2`. See [ADR 0001](docs/decisions/0001-founding-decisions.md).
