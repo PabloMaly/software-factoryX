@@ -1,0 +1,63 @@
+# Public example for the Integramate project.
+# No secrets, no environment-variable values, no server paths, no addresses,
+# no server hostnames, no infrastructure map, and no client data.
+# The only email is the commit author.
+
+project: integramate
+
+rules:
+  - Every pull request updates docs/plan.md.
+  - Author every commit as "Pablo Maly <pablomalyk@gmail.com>". Do not add a Co-authored-by trailer or any other authorship trailer.
+  - Write commit messages in English, using Conventional Commits.
+  - Do not merge, run a migration, deploy, or change a feature flag unless the owner has explicitly asked for that action.
+  - If the owner asks for a deploy, deploy only the API container. Do not deploy or change the reverse proxy.
+  - Do not ship a disabled control, except a button that is disabled only while its own request is in progress.
+  - Never show the text «IA» or "AI" in the visible UI, including labels, placeholders, and accessible names.
+
+git:
+  author_name: Pablo Maly
+  author_email: pablomalyk@gmail.com
+  author_format: "Pablo Maly <pablomalyk@gmail.com>"
+  forbid_trailers:
+    - Co-authored-by
+  branch_format: "<type>/<short-topic> or phase-<n>/<short-topic>"
+  commit_messages: "English, Conventional Commits"
+
+pull_request:
+  title_prefixes:
+    - "UI:"
+    - "BE:"
+    - "DOC:"
+  must_update:
+    - docs/plan.md
+
+checks:
+  - id: format
+    command: bun run format:check
+  - id: lint
+    command: bun run check
+  - id: types
+    command: bun run check
+  - id: tests
+    command: bun run check
+  - id: build
+    command: bun run check
+
+# lint, types, tests, and build are the four steps inside `bun run check`.
+# Run `bun run format:check` and `bun run check` once each.
+
+human_only:
+  merge: true
+  migration: true
+  deploy: true
+  feature_flag_change: true
+
+deploy:
+  when_the_owner_asks: API container only
+  never: reverse proxy
+
+ui:
+  disabled_controls: only a button while its own request is in progress
+  banned_visible_text:
+    - "IA"
+    - "AI"
