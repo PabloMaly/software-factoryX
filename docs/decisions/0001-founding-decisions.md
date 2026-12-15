@@ -18,4 +18,4 @@ We want any coding agent to pick up one ticket on any project and open a pull re
 
 - F0 is documentation and templates only.
 - An orchestrator or dashboard, if it is ever added, must keep the human gate and must not vendor the reference project's code.
-- The license for software-factoryX itself is still open. See `docs/plan.md`.
+- The repository license is MIT, chosen in [ADR 0002](0002-license-mit.md).
